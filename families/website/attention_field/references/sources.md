@@ -14,5 +14,5 @@ the product is a Gaussian with centre mu_p * sigma_a^2 / (sigma_a^2 + sigma_p^2)
 sigma_p^2 * sigma_a^2 / (sigma_p^2 + sigma_a^2). The clip shows this plain product. The Journal of Vision
 paper fitted a Gaussian attention field with an offset; the offset is not shown.
 
-Not yet checked against the methods sections of these papers: that the plain product above is the form they
-use. The site's owner was asked to confirm it.
+The site's owner confirmed on 2 December 2026 that the model that fits the data best is slightly more complex
+than the plain product shown, and asked for the page to say so and link to the paper.

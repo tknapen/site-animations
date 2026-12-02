@@ -1,0 +1,88 @@
+schema_version: '1.0'
+id: attention_field
+title: 'An attention field pulls a pRF'
+sources:
+  - id: parameters
+    type: text
+    path: data/parameters.json
+    role: illustrative_data
+    citation: Illustrative pRF positions and sizes and the range of the attention field's size. Not measurements.
+  - id: controls
+    type: csv
+    path: data/controls.csv
+    role: illustrative_data
+    citation: Unit values, one column per animated quantity; the object's data binding scales each by the 
+      parameter that a vary_parameter action drives. Not data.
+  - id: sources_note
+    type: markdown
+    path: references/sources.md
+    role: scientific_reference
+    citation: van Es, Theeuwes and Knapen (2018) eLife 7, e36928, doi:10.7554/eLife.36928; Sheikh Abdirashid, 
+      Knapen and Dumoulin (2025) Journal of Vision 25(11), 3, doi:10.1167/jov.25.11.3.
+  - id: brief
+    type: markdown
+    path: references/brief.md
+    role: explanatory_text
+output:
+  duration_seconds: 15
+  width_px: 1920
+  height_px: 960
+  aspect_ratio: 2:1
+  fps: 30
+  container: mp4
+  video_codec: h264
+  audio: none
+style:
+  name: knapen_site
+  version: 0.1.0
+  overrides: {}
+equations: []
+audience: visitors of a lab website with a science background
+objective: Multiplying a pRF by a Gaussian attention field centred on the attended location gives a pRF 
+  that lies closer to that location. The narrower the attention field, the larger the shift. The same 
+  multiplication pulls every pRF in the visual field toward the attended location.
+scientific_constraints:
+  - id: closed_form
+    kind: hard
+    text: Every attended pRF drawn is the product of its unattended Gaussian and the attention field, in 
+      closed form; its ring is at one standard deviation of the product.
+  - id: peak_normalized
+    kind: hard
+    text: The three profiles are each scaled to a peak of 1, and the axis says so; the clip makes no claim 
+      about response amplitude.
+  - id: simulation_label
+    kind: hard
+    text: The clip is labelled as a simulation with illustrative parameters.
+  - id: attended_location
+    kind: hard
+    text: The attention field is centred on fixation throughout.
+timeline:
+  - id: layout
+    at_seconds: 0
+    tolerance_seconds: 0
+    kind: hard
+    instruction: The visual field with one pRF and a wide attention field; the profiles on the right.
+  - id: narrow
+    at_seconds: 1.5
+    tolerance_seconds: 0.7
+    kind: preferred
+    instruction: The attention field narrows; the pRF moves toward fixation.
+  - id: row
+    at_seconds: 7.5
+    tolerance_seconds: 0.7
+    kind: preferred
+    instruction: Five more pRFs appear while the field is wide; it narrows again and all move together.
+direction:
+  tone: Plain, precise, unhurried
+  avoid:
+    - Titles inside the clip
+    - Claims about response amplitude
+  prefer:
+    - Colour by role only
+    - Identical geometry and timing under the light and the dark style
+extensions:
+  website:
+    themes:
+      - light
+      - dark
+    poster: last_frame

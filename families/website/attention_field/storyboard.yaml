@@ -1,0 +1,116 @@
+schema_version: '1.0'
+project_id: attention_field
+based_on_animation_revision: working
+scenes:
+  - id: pull
+    start_seconds: 0
+    end_seconds: 15
+    purpose: A Gaussian attention field at fixation multiplies a pRF; as the field narrows the pRF moves 
+      toward fixation, and so do all other pRFs.
+    patterns: []
+    objects:
+      - id: caption
+        kind: text_caption
+        style_role: foreground
+        params:
+          text: An attention field pulls a pRF
+          role: body
+          anchor: top_left
+      - id: views
+        kind: custom
+        style_role: primary_signal
+        data:
+          source: controls
+          encoding:
+            x: focus
+            y: row
+          transforms:
+            - op: scale
+              column: focus
+              by:
+                parameter: focus
+                default: 0
+            - op: scale
+              column: row
+              by:
+                parameter: row
+                default: 0
+            - op: scale
+              column: stage
+              by:
+                parameter: stage
+                default: 0
+        params:
+          builder: attention_field:build
+          arguments:
+            x_label: position along the horizontal meridian (deg)
+            y_label: sensitivity (peak = 1)
+            data_label: simulation, illustrative parameters
+            notes:
+              - 'attention spread wide: the pRF barely moves'
+              - 'attention focused at fixation: the pRF is pulled toward it'
+              - every pRF is pulled toward the attended location
+    actions:
+      - id: narrow
+        kind: vary_parameter
+        target: views
+        parameter: focus
+        to: 1
+        at_seconds: 1.5
+        duration_seconds: 3.5
+        show_value: false
+      - id: note_focused
+        kind: vary_parameter
+        target: views
+        parameter: stage
+        to: 1
+        at_seconds: 2.6
+        duration_seconds: 0.6
+        show_value: false
+      - id: widen
+        kind: vary_parameter
+        target: views
+        parameter: focus
+        to: 0
+        at_seconds: 7.0
+        duration_seconds: 1.5
+        show_value: false
+      - id: more_prfs
+        kind: vary_parameter
+        target: views
+        parameter: row
+        to: 1
+        at_seconds: 7.6
+        duration_seconds: 1.0
+        show_value: false
+      - id: note_all
+        kind: vary_parameter
+        target: views
+        parameter: stage
+        to: 2
+        at_seconds: 8.4
+        duration_seconds: 0.6
+        show_value: false
+      - id: narrow_again
+        kind: vary_parameter
+        target: views
+        parameter: focus
+        to: 1
+        at_seconds: 9.6
+        duration_seconds: 3.4
+        show_value: false
+    snapshots:
+      - id: wide
+        at_seconds: 1.0
+        description: A wide attention field (flat profile, sigma 30 deg); the solid pRF ring on the dashed 
+          one; shift 0.0 deg.
+      - id: focused
+        at_seconds: 6.0
+        description: The attention field at sigma 2.5 deg as a ring around fixation; the solid pRF ring 
+          closer to fixation and smaller than the dashed one; shift 1.1 deg.
+      - id: all_wide
+        at_seconds: 9.2
+        description: Six pRFs, each solid ring on its dashed ring; the attention field wide again.
+      - id: all_focused
+        at_seconds: 14.0
+        description: All six solid rings displaced toward fixation, the eccentric and larger ones furthest.

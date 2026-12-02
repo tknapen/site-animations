@@ -1,0 +1,38 @@
+{
+  "note": "Illustrative values, not measurements. pRF size grows with eccentricity as sigma = 0.3 + 0.3 * eccentricity (deg).",
+  "field_extent_deg": 8.0,
+  "sigma_wide_deg": 30.0,
+  "sigma_narrow_deg": 2.5,
+  "main_prf": {
+    "eccentricity_deg": 4.0,
+    "angle_deg": 0.0,
+    "sigma_deg": 1.5
+  },
+  "other_prfs": [
+    {
+      "eccentricity_deg": 2.0,
+      "angle_deg": 140,
+      "sigma_deg": 0.9
+    },
+    {
+      "eccentricity_deg": 3.0,
+      "angle_deg": -70,
+      "sigma_deg": 1.2
+    },
+    {
+      "eccentricity_deg": 5.0,
+      "angle_deg": 60,
+      "sigma_deg": 1.8
+    },
+    {
+      "eccentricity_deg": 5.5,
+      "angle_deg": -150,
+      "sigma_deg": 1.95
+    },
+    {
+      "eccentricity_deg": 5.5,
+      "angle_deg": -40,
+      "sigma_deg": 1.95
+    }
+  ]
+}
